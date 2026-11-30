@@ -180,6 +180,7 @@ body{
     background: var(--sidebar-color);
     border-left: 1px solid rgba(255, 255, 255, 0.1);
     z-index: 50;                                /* below the navbar (100) */
+    overflow-y: auto;                           /* NEW: long friends list scrolls */
 
     transform: translateX(100%);                /* hidden: pushed fully off-screen */
     visibility: hidden;
@@ -268,6 +269,118 @@ header .image-text .text{
 
 .menu-links a:hover{
     background: rgba(0, 255, 149, 0.08);
+}
+
+/* ---------- FRIENDS PANEL (inside the sidebar) ---------- */
+
+/* hidden by default */
+.friends-panel{
+    display: none;
+    margin-top: 1rem;
+}
+
+/* when the sidebar has "show-friends", swap the two views */
+.sidebar.show-friends .menu{
+    display: none;
+}
+
+.sidebar.show-friends .friends-panel{
+    display: block;
+}
+
+.friends-back{
+    background: none;
+    border: none;
+    color: aliceblue;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.friends-back:hover{
+    background: rgba(0, 255, 149, 0.08);
+}
+
+.friends-title{
+    margin: 1.2rem 0.5rem 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgb(139, 147, 167);
+}
+
+.friends-list{
+    list-style: none;
+}
+
+.friend{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.friend:hover{
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.friend-avatar{
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--accent);
+    color: rgb(37, 34, 34);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.friend-info{
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    min-width: 0;                               /* lets long names shrink instead of overflowing */
+}
+
+.friend-name{
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: aliceblue;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.friend-status{
+    font-size: 0.75rem;
+    color: rgb(139, 147, 167);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* online friends: blue name, green status */
+.friend.online .friend-name{
+    color: rgb(102, 192, 244);
+}
+
+.friend.online .friend-status{
+    color: rgb(143, 209, 143);
+}
+
+/* offline friends: dimmed avatar */
+.friend.offline .friend-avatar{
+    filter: grayscale(1);
+    opacity: 0.7;
 }
 
 /* ---------- CONTENT ---------- */

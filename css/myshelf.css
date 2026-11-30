@@ -4,6 +4,127 @@
     align-items: center;
 }
 
-.shelf-img img {
-    max-width: 60%;
+/* holds the shelf picture and the slots on top of it */
+.shelf-wrap {
+    position: relative;
+    width: 40%;
+}
+
+.shelf-bg {
+    width: 100%;
+    display: block;
+}
+
+/* invisible grid laid over the 6 openings of the shelf */
+.slots {
+    position: absolute;
+    top: 4.3%;
+    bottom: 3.5%;
+    left: 5%;
+    right: 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    column-gap: 5.5%;
+    row-gap: 4.5%;
+}
+
+.slot {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slot:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.slot img {
+    max-width: 90%;
+    max-height: 90%;
+    image-rendering: pixelated;
+}
+
+/* ---------- PICKER POPUP ---------- */
+.picker {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.picker.open {
+    display: flex;
+}
+
+.picker-box {
+    background: #1f2430;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.picker-header h3 {
+    margin: 0;
+}
+
+.picker-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.picker-items {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.picker-items button {
+    background: #2b3142;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.picker-items button:hover {
+    border-color: #78da75;
+}
+
+.picker-items img {
+    width: 100%;
+    display: block;
+    image-rendering: pixelated;
+}
+
+.picker-remove {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background: #3a4050;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
 }

@@ -29,13 +29,13 @@
         <button class="profile" id="profile-btn" aria-label="Open side menu" aria-expanded="false">EB</button>
       </div>
     </nav>
-    
+
     <!-- SIDEBAR (ROOT) (slides in from the right) -->
     <aside class="sidebar" id="sidebar">
       <header>
         <div class="image-text">
           <span class="image">
-            <img class="water" src="./images/noma.png" alt="home-gnome" href>
+            <img class="water" src="./images/noma.png" alt="home-gnome">
           </span>
 
           <div class="text">
@@ -48,50 +48,58 @@
       </header>
 
       <div class="menu-bar">
+
+        <!-- NORMAL MENU -->
         <div class="menu">
           <ul class="menu-links">
             <li class="navmenu-links">
-             <li class="navmenu-links">
-
-                <a href="html/settings.html">
-                    <span class="text nav-text">Settings</span>
-                </a>
+              <a href="html/settings.html">
+                <span class="text nav-text">Settings</span>
+              </a>
             </li>
             <li class="navmenu-links">
-                <a href="html/profile.html">
-                    <span class="text nav-text">Profile</span>
-                </a>
+              <a href="html/profile.html">
+                <span class="text nav-text">Profile</span>
+              </a>
             </li>
             <li class="navmenu-links">
-                <a href="html/friends.html">
-                    <span class="text nav-text">Friends</span>
-                </a>
+              <a href="html/friends.html" id="friends-link">
+                <span class="text nav-text">Friends</span>
+              </a>
             </li>
             <li class="navmenu-links">
-                <a href="html/collection.html">
-                    <span class="text nav-text">My Collection</span>
-                </a>
+              <a href="html/collection.html">
+                <span class="text nav-text">My Collection</span>
+              </a>
             </li>
-
             <li class="navmenu-links">
-                <a href="../html/help.html">
-                    <span class="text nav-text">Help & Support</span>
-                </a>
+              <a href="html/help.html">
+                <span class="text nav-text">Help &amp; Support</span>
+              </a>
             </li>
-
             <li class="navmenu-links">
-                <a href="html/logout.html">
-                    <span class="text nav-text">Logout</span>
-                </a>
-            </li>
-
+              <a href="html/logout.html">
+                <span class="text nav-text">Logout</span>
+              </a>
             </li>
           </ul>
         </div>
+
+        <!-- FRIENDS LIST (hidden until Friends is clicked) -->
+        <div class="friends-panel">
+          <button class="friends-back" id="friends-back">&larr; Back</button>
+
+          <h4 class="friends-title">Online Friends <span id="online-count"></span></h4>
+          <ul class="friends-list" id="friends-online"></ul>
+
+          <h4 class="friends-title">Offline <span id="offline-count"></span></h4>
+          <ul class="friends-list" id="friends-offline"></ul>
+        </div>
+
       </div>
     </aside>
 
-<!---------------- PAGE CONTENT ------------------------>
+    <!---------------- PAGE CONTENT ------------------------>
     <main class="content">
 
       <!-- 1. HERO -->
@@ -109,8 +117,8 @@
           <h2>What is Displayd?</h2>
           <p>Displayd lets you create your own physical shelf filled with any media you can imagine and display them in a digital format.</p>
         </div>
-        <div class="placeholder-img" alt="Placeholder image">
-          <img src="images/fig-top-kv.png">
+        <div class="placeholder-img">
+          <img src="images/fig-top-kv.png" alt="Displayd preview">
         </div>
       </section>
 
@@ -144,7 +152,7 @@
           <p>These are some of the trending shelves from our community. No matter what sort of collector you might be, you will find a way to express yourself with others.</p>
         </div>
         <div class="placeholder-img" role="img" aria-label="Placeholder: featured shelves">
-          <img src="images/fig-top-kv.png">
+          <img src="images/fig-top-kv.png" alt="">
         </div>
       </section>
 
@@ -155,34 +163,35 @@
           <p>These are some of the most popular media pieces added to our users’ shelves. If you’re feeling any of them, why not add them?</p>
         </div>
         <div class="placeholder-img" role="img" aria-label="Placeholder: trending media">
-          <img src="images/fig-top-kv.png">
+          <img src="images/fig-top-kv.png" alt="">
         </div>
       </section>
 
-<!----------------------- FOOTER --------------------->
-        <footer>
-          <div class="footer_text">
-            <div class="footer_links">
-              <a href="html/about_us_and_news.html">About us</a>
-              <a href="html/contact.html">Contact Us</a>
-              <a href="html/community.html">Community</a>
-            </div>
-          <!----- Social Icons-->
-            <div class="footer_social">
-              <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="Instagram">
-                <img src="images/instagram-logo.png">
-              </a>
-              <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="LinkedIn">
-                <img src="images/linkedin-logo.webp">
-              </a>
-              <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="X">
-                <img src="images/x-logo.png">
-              </a>
-            </div>
+      <!----------------------- FOOTER --------------------->
+      <footer>
+        <div class="footer_text">
+          <div class="footer_links">
+            <a href="html/about_us_and_news.html">About us</a>
+            <a href="html/contact.html">Contact Us</a>
+            <a href="html/community.html">Community</a>
           </div>
-        </footer>
-    </main>
-  </body>
 
-  <script src="./js/main.js"></script>
+          <!----- Social Icons-->
+          <div class="footer_social">
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="Instagram">
+              <img src="images/instagram-logo.png" alt="Instagram">
+            </a>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="LinkedIn">
+              <img src="images/linkedin-logo.webp" alt="LinkedIn">
+            </a>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="X">
+              <img src="images/x-logo.png" alt="X">
+            </a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script src="./js/main.js"></script>
+  </body>
 </html>

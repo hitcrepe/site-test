@@ -1,6 +1,8 @@
 const profileBtn = document.getElementById("profile-btn");
 const sidebar = document.getElementById("sidebar");
 const closeBtn = document.getElementById("close-btn");
+const friendsLink = document.getElementById("friends-link");
+const friendsBack = document.getElementById("friends-back");
 
 function openSidebar() {
   sidebar.classList.add("open");
@@ -12,6 +14,15 @@ function closeSidebar() {
   sidebar.classList.remove("open");
   profileBtn.classList.remove("active");
   profileBtn.setAttribute("aria-expanded", "false");
+  showMenu();   // next time it opens, it starts on the normal menu
+}
+
+function showFriends() {
+  sidebar.classList.add("show-friends");
+}
+
+function showMenu() {
+  sidebar.classList.remove("show-friends");
 }
 
 if (profileBtn && sidebar) {
@@ -35,53 +46,68 @@ if (profileBtn && sidebar) {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeSidebar();
   });
-}
 
-const modal = document.getElementById("modal");
-const modalImg = document.getElementById("modal-img");
-const modalUser = document.getElementById("modal-user");
-const commentsList = document.getElementById("comments");
-const commentForm = document.getElementById("comment-form");
-const commentInput = document.getElementById("comment-input");
-
-// open the popup when a shelf is clicked
-document.querySelectorAll(".shelf_one").forEach(function (img) {
-    img.addEventListener("click", function () {
-        modalImg.src = img.src;
-        modalUser.textContent = img.dataset.user || "@user";
-        modal.classList.add("open");
+  // Friends link: show the friends list instead of leaving the page
+  if (friendsLink) {
+    friendsLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      showFriends();
     });
-});
+  }
 
-function closeModal() {
-    modal.classList.remove("open");
+  // Back button: return to the normal menu
+  if (friendsBack) friendsBack.addEventListener("click", showMenu);
 }
 
-document.getElementById("modal-close").addEventListener("click", closeModal);
+// ---------- FRIENDS DATA (edit this list) ----------
+const friends = [
+  { name: "Momo",       online: true,  status: "Online" },
+  { name: "DANK",       online: true,  status: "Away" },
+  { name: "Kilomatter", online: true,  status: "Away" },
+  { name: "Brew",       online: false, status: "Last online 5 days ago" },
+  { name: "Dropdiddy",  online: false, status: "Last online 49 minutes ago" },
+  { name: "Juliet",     online: false, status: "Last online 1 year ago" }
+];
 
-// click the dark background to close
-modal.addEventListener("click", function (e) {
-    if (e.target === modal) closeModal();
-});
+function buildFriend(friend) {
+  const li = document.createElement("li");
+  li.className = "friend " + (friend.online ? "online" : "offline");
 
-// Escape key closes it
-document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeModal();
-});
+  const avatar = document.createElement("div");
+  avatar.className = "friend-avatar";
+  avatar.textContent = friend.name.slice(0, 2).toUpperCase();
 
-// post a comment
-commentForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const text = commentInput.value.trim();
-    if (text === "") return;
+  const info = document.createElement("div");
+  info.className = "friend-info";
 
-    const li = document.createElement("li");
-    const name = document.createElement("strong");
-    name.textContent = "you ";
-    li.appendChild(name);
-    li.appendChild(document.createTextNode(text));
+  const name = document.createElement("span");
+  name.className = "friend-name";
+  name.textContent = friend.name;
 
-    commentsList.appendChild(li);
-    commentsList.scrollTop = commentsList.scrollHeight;
-    commentInput.value = "";
-});
+  const status = document.createElement("span");
+  status.className = "friend-status";
+  status.textContent = friend.status;
+
+  info.appendChild(name);
+  info.appendChild(status);
+  li.appendChild(avatar);
+  li.appendChild(info);
+  return li;
+}
+
+function renderFriends() {
+  const onlineList = document.getElementById("friends-online");
+  const offlineList = document.getElementById("friends-offline");
+  if (!onlineList || !offlineList) return;
+
+  const online = friends.filter((f) => f.online);
+  const offline = friends.filter((f) => !f.online);
+
+  online.forEach((f) => onlineList.appendChild(buildFriend(f)));
+  offline.forEach((f) => offlineList.appendChild(buildFriend(f)));
+
+  document.getElementById("online-count").textContent = "(" + online.length + ")";
+  document.getElementById("offline-count").textContent = "(" + offline.length + ")";
+}
+
+renderFriends();
