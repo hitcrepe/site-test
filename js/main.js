@@ -1,113 +1,197 @@
-const profileBtn = document.getElementById("profile-btn");
-const sidebar = document.getElementById("sidebar");
-const closeBtn = document.getElementById("close-btn");
-const friendsLink = document.getElementById("friends-link");
-const friendsBack = document.getElementById("friends-back");
+(function () {
 
-function openSidebar() {
-  sidebar.classList.add("open");
-  profileBtn.classList.add("active");
-  profileBtn.setAttribute("aria-expanded", "true");
-}
+  // ---------- WORK OUT WHERE THE PAGE LIVES ----------
+  const inHtmlFolder = window.location.pathname.includes("/html/");
+  const root = inHtmlFolder ? "../" : "";      // path back to the site root
+  const pages = inHtmlFolder ? "" : "html/";   // path to the pages folder
 
-function closeSidebar() {
-  sidebar.classList.remove("open");
-  profileBtn.classList.remove("active");
-  profileBtn.setAttribute("aria-expanded", "false");
-  showMenu();   // next time it opens, it starts on the normal menu
-}
+  const USER_NAME = "User101";
+  const USER_ROLE = "";
 
-function showFriends() {
-  sidebar.classList.add("show-friends");
-}
+  // ---------- SIDEBAR MARKUP (edit here, shows on every page) ----------
+  const sidebarHTML = `
+<aside class="sidebar" id="sidebar">
+    <header>
+        <div class="image-text">
+            <span class="image">
+                <img class="water" src="${root}images/noma.png" alt="noma">
+            </span>
+            <div class="text">
+                <span class="name">${USER_NAME}</span>
+                <span class="profession">${USER_ROLE}</span>
+            </div>
+        </div>
 
-function showMenu() {
-  sidebar.classList.remove("show-friends");
-}
+        <button class="close-btn" id="close-btn" aria-label="Close side menu">&times;</button>
+    </header>
 
-if (profileBtn && sidebar) {
-  // EB click: toggle the sidebar
-  profileBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    sidebar.classList.contains("open") ? closeSidebar() : openSidebar();
-  });
+    <div class="menu-bar">
 
-  // X button: close
-  if (closeBtn) closeBtn.addEventListener("click", closeSidebar);
+        <!-- NORMAL MENU -->
+        <div class="menu">
+            <ul class="menu-links">
+                <li class="navmenu-links">
+                    <a href="${pages}settings.html"><span class="text nav-text">Settings</span></a>
+                </li>
+                <li class="navmenu-links">
+                    <a href="${pages}profile.html"><span class="text nav-text">Profile</span></a>
+                </li>
+                <li class="navmenu-links">
+                    <a href="${pages}friends.html" id="friends-link"><span class="text nav-text">Friends</span></a>
+                </li>
+                <li class="navmenu-links">
+                    <a href="${pages}myshelf.html"><span class="text nav-text">My Collection</span></a>
+                </li>
+                <li class="navmenu-links">
+                    <a href="${pages}help.html"><span class="text nav-text">Help &amp; Support</span></a>
+                </li>
+                <li class="navmenu-links">
+                    <a href="${pages}logout.html"><span class="text nav-text">Logout</span></a>
+                </li>
+            </ul>
+        </div>
 
-  // Click anywhere outside the sidebar: close
-  document.addEventListener("click", (e) => {
-    if (!sidebar.contains(e.target) && !profileBtn.contains(e.target)) {
-      closeSidebar();
-    }
-  });
+        <!-- FRIENDS LIST -->
+        <div class="friends-panel">
+            <button class="friends-back" id="friends-back">&larr; Back</button>
 
-  // Escape key: close
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeSidebar();
-  });
+            <h4 class="friends-title">Online Friends <span id="online-count"></span></h4>
+            <ul class="friends-list" id="friends-online"></ul>
 
-  // Friends link: show the friends list instead of leaving the page
-  if (friendsLink) {
-    friendsLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      showFriends();
-    });
+            <h4 class="friends-title">Offline <span id="offline-count"></span></h4>
+            <ul class="friends-list" id="friends-offline"></ul>
+        </div>
+
+    </div>
+</aside>
+`;
+
+  // ---------- FRIENDS DATA (edit this list) ----------
+  const friends = [
+    { name: "Momo",       online: true,  status: "Online" },
+    { name: "DANK",       online: true,  status: "Away" },
+    { name: "Kilomatter", online: true,  status: "Away" },
+    { name: "Brew",       online: false, status: "Last online 5 days ago" },
+    { name: "waterman1001",  online: false, status: "Last online 49 minutes ago" },
+    { name: "Juliet",     online: false, status: "Last online 1 year ago" }
+  ];
+
+  function buildFriend(friend) {
+    const li = document.createElement("li");
+    li.className = "friend " + (friend.online ? "online" : "offline");
+
+    const avatar = document.createElement("div");
+    avatar.className = "friend-avatar";
+    avatar.textContent = friend.name.slice(0, 2).toUpperCase();
+
+    const info = document.createElement("div");
+    info.className = "friend-info";
+
+    const name = document.createElement("span");
+    name.className = "friend-name";
+    name.textContent = friend.name;
+
+    const status = document.createElement("span");
+    status.className = "friend-status";
+    status.textContent = friend.status;
+
+    info.appendChild(name);
+    info.appendChild(status);
+    li.appendChild(avatar);
+    li.appendChild(info);
+    return li;
   }
 
-  // Back button: return to the normal menu
-  if (friendsBack) friendsBack.addEventListener("click", showMenu);
-}
+  function renderFriends() {
+    const onlineList = document.getElementById("friends-online");
+    const offlineList = document.getElementById("friends-offline");
+    if (!onlineList || !offlineList) return;
 
-// ---------- FRIENDS DATA (edit this list) ----------
-const friends = [
-  { name: "Momo",       online: true,  status: "Online" },
-  { name: "DANK",       online: true,  status: "Away" },
-  { name: "Kilomatter", online: true,  status: "Away" },
-  { name: "Brew",       online: false, status: "Last online 5 days ago" },
-  { name: "Dropdiddy",  online: false, status: "Last online 49 minutes ago" },
-  { name: "Juliet",     online: false, status: "Last online 1 year ago" }
-];
+    const online = friends.filter((f) => f.online);
+    const offline = friends.filter((f) => !f.online);
 
-function buildFriend(friend) {
-  const li = document.createElement("li");
-  li.className = "friend " + (friend.online ? "online" : "offline");
+    online.forEach((f) => onlineList.appendChild(buildFriend(f)));
+    offline.forEach((f) => offlineList.appendChild(buildFriend(f)));
 
-  const avatar = document.createElement("div");
-  avatar.className = "friend-avatar";
-  avatar.textContent = friend.name.slice(0, 2).toUpperCase();
+    document.getElementById("online-count").textContent = "(" + online.length + ")";
+    document.getElementById("offline-count").textContent = "(" + offline.length + ")";
+  }
 
-  const info = document.createElement("div");
-  info.className = "friend-info";
+  // ---------- START EVERYTHING ----------
+  function init() {
+    // 1. build the sidebar into the page
+    const mount = document.getElementById("sidebar-root");
+    if (mount) mount.innerHTML = sidebarHTML;
 
-  const name = document.createElement("span");
-  name.className = "friend-name";
-  name.textContent = friend.name;
+    const profileBtn = document.getElementById("profile-btn");
+    const sidebar = document.getElementById("sidebar");
 
-  const status = document.createElement("span");
-  status.className = "friend-status";
-  status.textContent = friend.status;
+    if (!profileBtn) { console.warn("main.js: no element with id='profile-btn' (the EB button)."); return; }
+    if (!sidebar)    { console.warn("main.js: no sidebar found. Add <div id=\"sidebar-root\"></div> to this page."); return; }
 
-  info.appendChild(name);
-  info.appendChild(status);
-  li.appendChild(avatar);
-  li.appendChild(info);
-  return li;
-}
+    function openSidebar() {
+      sidebar.classList.add("open");
+      profileBtn.classList.add("active");
+      profileBtn.setAttribute("aria-expanded", "true");
+    }
 
-function renderFriends() {
-  const onlineList = document.getElementById("friends-online");
-  const offlineList = document.getElementById("friends-offline");
-  if (!onlineList || !offlineList) return;
+    function showMenu() {
+      sidebar.classList.remove("show-friends");
+    }
 
-  const online = friends.filter((f) => f.online);
-  const offline = friends.filter((f) => !f.online);
+    function closeSidebar() {
+      sidebar.classList.remove("open");
+      profileBtn.classList.remove("active");
+      profileBtn.setAttribute("aria-expanded", "false");
+      showMenu();   // reopens on the normal menu
+    }
 
-  online.forEach((f) => onlineList.appendChild(buildFriend(f)));
-  offline.forEach((f) => offlineList.appendChild(buildFriend(f)));
+    // 2. one click listener handles everything
+    document.addEventListener("click", function (e) {
 
-  document.getElementById("online-count").textContent = "(" + online.length + ")";
-  document.getElementById("offline-count").textContent = "(" + offline.length + ")";
-}
+      // EB button: toggle
+      if (e.target.closest("#profile-btn")) {
+        sidebar.classList.contains("open") ? closeSidebar() : openSidebar();
+        return;
+      }
 
-renderFriends();
+      // X button: close
+      if (e.target.closest("#close-btn")) {
+        closeSidebar();
+        return;
+      }
+
+      // Friends link: show the friends list instead of leaving the page
+      if (e.target.closest("#friends-link")) {
+        e.preventDefault();
+        sidebar.classList.add("show-friends");
+        return;
+      }
+
+      // Back button: return to the normal menu
+      if (e.target.closest("#friends-back")) {
+        showMenu();
+        return;
+      }
+
+      // click anywhere outside the sidebar: close
+      if (!sidebar.contains(e.target)) {
+        closeSidebar();
+      }
+    });
+
+    // Escape key: close
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeSidebar();
+    });
+
+    renderFriends();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+})();

@@ -1,23 +1,25 @@
-// every image the user can pick from (all from your images folder)
-const items = [
+(function () {
+
+  // every image the user can pick from
+  const items = [
     "../images/fig-top-kv.png",
-    "../images/instagram-logo.png",
-    "../images/linkedin-logo.webp",
     "../images/noma.png",
     "../images/pixil-frame-0_13.png",
     "../images/pixil-frame-0_22.png",
     "../images/x-logo.png",
-    "../images/pinky.png"
-];
+     "../images/trex_toy.png"
+  ];
 
-const slots = document.querySelectorAll(".slot");
-const picker = document.getElementById("picker");
-const pickerItems = document.getElementById("picker-items");
+  const slots = document.querySelectorAll(".slot");
+  const picker = document.getElementById("picker");
+  const pickerItems = document.getElementById("picker-items");
 
-let activeSlot = null;   // the slot that was clicked
+  if (!picker || !pickerItems) return;
 
-// build one button per image inside the popup
-items.forEach(function (src) {
+  let activeSlot = null;   // the slot that was clicked
+
+  // build one button per image inside the popup
+  items.forEach(function (src) {
     const btn = document.createElement("button");
     const img = document.createElement("img");
     img.src = src;
@@ -25,81 +27,78 @@ items.forEach(function (src) {
     btn.appendChild(img);
 
     btn.addEventListener("click", function () {
-        if (!activeSlot) return;
-        placeItem(activeSlot, src);
-        closePicker();
+      if (!activeSlot) return;
+      placeItem(activeSlot, src);
+      closePicker();
     });
 
     pickerItems.appendChild(btn);
-});
+  });
 
-// put an image into a slot
-function placeItem(slot, src) {
+  function placeItem(slot, src) {
     slot.innerHTML = "";
     const img = document.createElement("img");
     img.src = src;
     img.alt = "item";
     slot.appendChild(img);
     saveShelf();
-}
+  }
 
-// open the popup when a slot is clicked
-slots.forEach(function (slot) {
+  slots.forEach(function (slot) {
     slot.addEventListener("click", function () {
-        activeSlot = slot;
-        picker.classList.add("open");
+      activeSlot = slot;
+      picker.classList.add("open");
     });
-});
+  });
 
-function closePicker() {
+  function closePicker() {
     picker.classList.remove("open");
-}
+  }
 
-document.getElementById("picker-close").addEventListener("click", closePicker);
+  document.getElementById("picker-close").addEventListener("click", closePicker);
 
-// click the dark background to close
-picker.addEventListener("click", function (e) {
+  picker.addEventListener("click", function (e) {
     if (e.target === picker) closePicker();
-});
+  });
 
-// Escape closes it
-document.addEventListener("keydown", function (e) {
+  document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closePicker();
-});
+  });
 
-// remove the item from the clicked slot
-document.getElementById("picker-remove").addEventListener("click", function () {
+  document.getElementById("picker-remove").addEventListener("click", function () {
     if (!activeSlot) return;
     activeSlot.innerHTML = "";
     saveShelf();
     closePicker();
-});
+  });
 
-// ---------- save and load so items stay after refresh ----------
-function saveShelf() {
+  // ---------- save and load so items stay after refresh ----------
+  function saveShelf() {
     const data = Array.from(slots).map(function (slot) {
-        const img = slot.querySelector("img");
-        return img ? img.getAttribute("src") : null;
+      const img = slot.querySelector("img");
+      return img ? img.getAttribute("src") : null;
     });
     localStorage.setItem("myshelf", JSON.stringify(data));
-}
+  }
 
-function loadShelf() {
+  function loadShelf() {
     let saved = [];
     try {
-        saved = JSON.parse(localStorage.getItem("myshelf") || "[]");
+      saved = JSON.parse(localStorage.getItem("myshelf") || "[]");
     } catch (err) {
-        saved = [];
+      saved = [];
     }
 
     saved.forEach(function (src, i) {
-        if (src && slots[i]) {
-            const img = document.createElement("img");
-            img.src = src;
-            img.alt = "item";
-            slots[i].appendChild(img);
-        }
+      if (src && slots[i]) {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "item";
+        slots[i].appendChild(img);
+      }
     });
-}
+  }
 
-loadShelf();
+  loadShelf();
+
+})();
