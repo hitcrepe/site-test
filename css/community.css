@@ -18,7 +18,7 @@
 /* each shelf gets its own card */
 .row1 li,
 .row2 li {
-  background: rgb(255, 255, 255);
+  background: rgb(45, 45, 56);
   padding: 13px;
 }
 

@@ -67,3 +67,26 @@
     background: rgb(97, 177, 202);     /* same blue as Get Started */
     transform: translateY(-2px);
 }
+
+/* ---------- "no shelves yet" screen ---------- */
+.new_user_button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;       /* centers image, text and button horizontally */
+    justify-content: center;
+    gap: 1.5rem;
+    min-height: 70vh;          /* centers it vertically in the page too */
+    padding: 2rem;
+    text-align: center;
+}
+
+.new_user_button img {
+    width: 250px;              /* change this to resize the shelf icon */
+    max-width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.new_user_button p {
+    font-size: 1.3rem;
+}

@@ -1,6 +1,6 @@
 @import url(home_css.css);
 @import url("reset.css");
-/*------CONTENT----*/
+/*------main.css----*/
 a,
 button,
 .btn,
@@ -36,18 +36,7 @@ body{
     overflow-x: hidden;             /* no horizontal scrollbar while the sidebar is off-screen */
 }
 
-body p {
-    font-size: 28px;
-    padding-bottom: 1.5em;
-}
 
-.new_user_button {
-    min-height: calc(100vh - var(--nav-height) - 3rem);
-    padding: 2.5rem 2rem 3.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
 
 
 /* ---------- TOP NAVBAR (blur + effects) ---------- */
@@ -449,3 +438,4 @@ footer img {
     width: auto;
     display: block;
 }
+

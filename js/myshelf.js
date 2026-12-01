@@ -1,12 +1,24 @@
 (function () {
   // every image the user can pick from
-  const items = [
+   const items = [
+     "../images/angel.png",
+    "../images/book_1.jpg",
     "../images/fig-top-kv.png",
-    "../images/noma.png",
-    "../images/pixil-frame-0_13.png",
-    "../images/pixil-frame-0_22.png",
-    "../images/x-logo.png",
+    "../images/fih.png",
+    "../images/game_1.png",
+    "../images/game_2.png",
+    "../images/kiss.png",
+    "../images/pinky.png",
     "../images/trex_toy.png",
+
+    // items folder
+    "../images/items/candle_1.png",
+    "../images/items/candle_2.png",
+    "../images/items/candle_nofire_1.png",
+    "../images/items/candle_nofire_2.png",
+    "../images/items/earth.png",
+    "../images/items/plant.png",
+    "../images/items/red%20potion.png"
   ];
 
   const slots = document.querySelectorAll(".slot");
