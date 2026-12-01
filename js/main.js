@@ -14,7 +14,7 @@
     <header>
         <div class="image-text">
             <span class="image">
-                <img class="water" src="${root}images/noma.png" alt="noma">
+                <img class="water" src="${root}images/logos/noma.png" alt="noma">
             </span>
             <div class="text">
                 <span class="name">${USER_NAME}</span>

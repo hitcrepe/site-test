@@ -1,117 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/settings.css" />
     <title>Settings</title>
-</head>
-<body>
-    <!-- TOP NAVBAR (HTML) -->
+  </head>
+  <body>
+    <!-- TOP NAVBAR -->
     <nav class="navbar">
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../images/logos/noma.png" alt="logo" />
+        </a>
+      </div>
 
-        <div class="logo">
-            <a href="../index.html">
-                <img src="../images/noma.png" alt="logo">
-            </a>
-        </div>
+      <ul class="nav-links">
+        <li><a href="./myshelf.html">Myshelf</a></li>
+        <li><a href="./about_us_and_news.html">About us and News</a></li>
+        <li><a href="./community.html">Community</a></li>
+        <li><a href="./shop.html">Shop</a></li>
+      </ul>
 
-        <ul class="nav-links">
-            <li><a href="./myshelf.html">Myshelf</a></li>
-            <li><a href="./about_us_and_news.html">About us and News</a></li>
-            <li><a href="./community.html">Community</a></li>
-            <li><a href="./shop.html">Shop</a></li>
-        </ul>
+      <input class="search" type="search" placeholder="Search for anything" />
 
-        <input
-            class="search"
-            type="search"
-            placeholder="Search for anything"
-        >
-
-        <div class="btns">
-            <button class="btn">Login</button>
-            <button class="btn">Sign Up</button>
-
-            <button
-                class="profile"
-                id="profile-btn"
-                aria-label="Open side menu"
-                aria-expanded="false"
-            >
-                EB
-            </button>
-        </div>
+      <div class="btns">
+        <button class="btn">Login</button>
+        <button class="btn">Sign Up</button>
+        <button class="profile"id="profile-btn" aria-label="Open side menu" aria-expanded="false" >
+          <img src="../images/logos/trex.jpg" alt="Profile" />
+        </button>
+      </div>
     </nav>
-    
-    <!-- SIDEBAR (HTML) (slides in from the right) -->
-    <aside class="sidebar" id="sidebar">
-        <header>
-            <div class="image-text">
 
-                <span class="image">
-                    <img
-                        class="water"
-                        src="../images/noma.png"
-                        alt="noma"
-                    >
-                </span>
+    <!-- SIDEBAR (built by main.js) -->
+    <div id="sidebar-root"></div>
 
-                <div class="text">
-                    <span class="name">coding lab</span>
-                    <span class="profession">web developer</span>
-                </div>
-            </div>
+    <!-- SETTINGS -->
+    <main class="settings">
+      <h1>Settings</h1>
 
-            <button
-                class="close-btn"
-                id="close-btn"
-                aria-label="Close side menu"
-            >
-                &times;
-            </button>
-        </header>
+      <!-- PROFILE -->
+      <section class="settings-card">
+        <h2>Profile</h2>
 
-        <div class="menu-bar">
-            <div class="menu">
-
-                <ul class="menu-links">
-                     <a href="settings.html">
-                    <span class="text nav-text">Settings</span>
-                </a>
-            </li>
-
-            <li class="navmenu-links">
-                <a href="profile.html">
-                    <span class="text nav-text">Profile</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="friends.html">
-                    <span class="text nav-text">Friends</span>
-                </a>
-            </li>            
-            <li class="navmenu-links">
-                <a href="myshelf.html">
-                    <span class="text nav-text">My Collection</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="help.html">
-                    <span class="text nav-text">Help & Support</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="logout.html">
-                    <span class="text nav-text">Logout</span>
-                </a>
-            </li>
-                </ul>
-            </div>
+        <div class="profile-row">
+          <img
+            class="settings-avatar"
+            src="../images/logos/noma.png"
+            alt="Your avatar"
+          />
+          <div class="field">
+            <label for="display-name">Display name</label>
+            <input
+              type="text"
+              id="display-name"
+              maxlength="30"
+              placeholder="User101"
+            />
+          </div>
         </div>
-    </aside>
-    <!-- SIDEBAR END -->
+
+        <div class="field">
+          <label for="bio">Bio</label>
+          <textarea
+            id="bio"
+            rows="3"
+            maxlength="150"
+            placeholder="Tell people about your shelf..."
+          ></textarea>
+          <small><span id="bio-count">0</span>/150</small>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="settings-card">
+        <h2>Notifications</h2>
+
+        <label class="setting-row">
+          <div>
+            <strong>Comments on my shelf</strong>
+            <p>Get notified when someone comments.</p>
+          </div>
+          <input type="checkbox" class="switch" id="notify-comments" />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <strong>Friend requests</strong>
+            <p>Get notified about new friend requests.</p>
+          </div>
+          <input type="checkbox" class="switch" id="notify-friends" />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <strong>News and updates</strong>
+            <p>Occasional updates from Displayd.</p>
+          </div>
+          <input type="checkbox" class="switch" id="notify-news" />
+        </label>
+      </section>
+
+      <!-- PRIVACY -->
+      <section class="settings-card">
+        <h2>Privacy</h2>
+
+        <div class="setting-row">
+          <div>
+            <strong>Who can see my shelf</strong>
+            <p>Choose who can view your collection.</p>
+          </div>
+          <select id="shelf-visibility">
+            <option value="public">Everyone</option>
+            <option value="friends">Friends only</option>
+            <option value="private">Only me</option>
+          </select>
+        </div>
+
+        <label class="setting-row">
+          <div>
+            <strong>Allow comments</strong>
+            <p>Let other people comment on your shelf.</p>
+          </div>
+          <input type="checkbox" class="switch" id="allow-comments" />
+        </label>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section class="settings-card">
+        <h2>Account</h2>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" />
+        </div>
+
+        <button class="danger-btn" id="reset-shelf">Clear my shelf</button>
+      </section>
+
+      <div class="settings-actions">
+        <button class="btn" id="save-settings">Save changes</button>
+        <span class="saved-msg" id="saved-msg" role="status"></span>
+      </div>
+    </main>
 
     <script src="../js/main.js"></script>
-</body>
+  </body>
 </html>
