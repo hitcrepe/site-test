@@ -1,5 +1,4 @@
 (function () {
-
   // every image the user can pick from
   const items = [
     "../images/fig-top-kv.png",
@@ -7,7 +6,7 @@
     "../images/pixil-frame-0_13.png",
     "../images/pixil-frame-0_22.png",
     "../images/x-logo.png",
-     "../images/trex_toy.png"
+    "../images/trex_toy.png",
   ];
 
   const slots = document.querySelectorAll(".slot");
@@ -16,7 +15,7 @@
 
   if (!picker || !pickerItems) return;
 
-  let activeSlot = null;   // the slot that was clicked
+  let activeSlot = null; // the slot that was clicked
 
   // build one button per image inside the popup
   items.forEach(function (src) {
@@ -55,7 +54,9 @@
     picker.classList.remove("open");
   }
 
-  document.getElementById("picker-close").addEventListener("click", closePicker);
+  document
+    .getElementById("picker-close")
+    .addEventListener("click", closePicker);
 
   picker.addEventListener("click", function (e) {
     if (e.target === picker) closePicker();
@@ -65,12 +66,14 @@
     if (e.key === "Escape") closePicker();
   });
 
-  document.getElementById("picker-remove").addEventListener("click", function () {
-    if (!activeSlot) return;
-    activeSlot.innerHTML = "";
-    saveShelf();
-    closePicker();
-  });
+  document
+    .getElementById("picker-remove")
+    .addEventListener("click", function () {
+      if (!activeSlot) return;
+      activeSlot.innerHTML = "";
+      saveShelf();
+      closePicker();
+    });
 
   // ---------- save and load so items stay after refresh ----------
   function saveShelf() {
@@ -100,5 +103,4 @@
   }
 
   loadShelf();
-
 })();
