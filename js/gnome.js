@@ -8,13 +8,13 @@
     root + "images/noma.png"
   ];
 
-  const GNOME_SIZE = 150;          
-  const FIRST_WAIT = 2000;        
-  const MIN_WAIT = 10000;     
-  const MAX_WAIT = 25000;        
-  const MIN_RUN = 6000;          
-  const MAX_RUN = 11000;         
-  const KEY = "displayd-gnomes";  
+  const GNOME_SIZE = 150;
+  const GNOME_REWARD = 100;       // coins given when a gnome is clicked
+  const FIRST_WAIT = 2000;
+  const MIN_WAIT = 10000;
+  const MAX_WAIT = 25000;
+  const MIN_RUN = 6000;
+  const MAX_RUN = 11000;
 
   const style = document.createElement("style");
   style.textContent = `
@@ -60,11 +60,11 @@
   `;
   document.head.appendChild(style);
 
-  function addToCollection() {
-    try {
-      const count = (parseInt(localStorage.getItem(KEY), 10) || 0) + 1;
-      localStorage.setItem(KEY, String(count));
-    } catch (err) {}
+  // remember how many gnomes were caught, and pay the reward
+  function collect() {
+    if (window.Store) Store.update("gnomes", function (n) { return n + 1; });
+    if (window.Coins) Coins.add(GNOME_REWARD);
+    else console.warn("gnome.js: load js/coins.js so gnomes can give coins.");
   }
 
   function rand(min, max) {
@@ -109,7 +109,7 @@
     const gnome = document.createElement("button");
     gnome.className = "gnome";
     gnome.type = "button";
-    gnome.setAttribute("aria-label", "Collect the gnome");
+    gnome.setAttribute("aria-label", "Collect the gnome (+" + GNOME_REWARD + " coins)");
     gnome.style.bottom = rand(40, Math.max(60, window.innerHeight * 0.45)) + "px";
     gnome.appendChild(buildPicture());
     document.body.appendChild(gnome);
@@ -132,12 +132,15 @@
     run.onfinish = cleanUp;
 
 
+    let collected = false;
     gnome.addEventListener("click", function () {
+      if (collected) return;          // never pay twice for the same gnome
+      collected = true;
       run.onfinish = null;
       run.pause();
-      gnome.disabled = true;
+      gnome.disabled = true;          // a gnome can only be collected once
       gnome.classList.add("collected");
-      addToCollection();
+      collect();
       setTimeout(cleanUp, 400);
     });
   }
@@ -145,7 +148,7 @@
   function scheduleNext() {
     setTimeout(function () {
       if (document.hidden) {
-        scheduleNext();              
+        scheduleNext();
       } else {
         spawn();
       }
