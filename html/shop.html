@@ -3,118 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/main.css" />
+    <script src="../js/storage.js"></script>
+    <link rel="stylesheet" href="../css/main.css"/>
+    <link rel="stylesheet" href="../css/shop.css"/>
     <title>Shop</title>
 </head>
 <body>
     <!-- TOP NAVBAR (HTML) -->
     <nav class="navbar">
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../images/logos/noma.png" alt="logo" />
+        </a>
+      </div>
 
-        <div class="logo">
-            <a href="../index.html">
-                <img src="../images/noma.png" alt="logo">
-            </a>
-        </div>
+      <ul class="nav-links">
+        <li><a href="myshelf.html">My Shelf</a></li>
+        <li><a href="about_us_and_news.html">About us and News</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
 
-        <ul class="nav-links">
-            <li><a href="./myshelf.html">Myshelf</a></li>
-            <li><a href="./about_us_and_news.html">About us and News</a></li>
-            <li><a href="./community.html">Community</a></li>
-            <li><a href="./shop.html">Shop</a></li>
-        </ul>
+      <input class="search" type="search" placeholder="Search for anything" />
 
-        <input
-            class="search"
-            type="search"
-            placeholder="Search for anything"
-        >
-
-        <div class="btns">
-            <button class="btn">Login</button>
-            <button class="btn">Sign Up</button>
-
-            <button
-                class="profile"
-                id="profile-btn"
-                aria-label="Open side menu"
-                aria-expanded="false"
-            >
-                EB
-            </button>
-        </div>
-
+      <div class="btns">
+        <button class="btn">Login</button>
+        <button class="btn">Sign Up</button>
+        <button class="profile" id="profile-btn" aria-label="Open side menu" aria-expanded="false">
+          <img src="../images/logos/trex.jpg" alt="Profile" />
+        </button>
+      </div>
     </nav>
 
 
     <!-- SIDEBAR (HTML) (slides in from the right) -->
-    <aside class="sidebar" id="sidebar">
-        <header>
-            <div class="image-text">
+        <div id="sidebar-root"></div>
 
-                <span class="image">
-                    <img
-                        class="water"
-                        src="../images/noma.png"
-                        alt="noma"
-                    >
-                </span>
+    <!--------------------------MAIN CONTENT-------------->
+        <main class="shop-page">
+            <header class="shop-header">
+                <h1>The Displayd Shop</h1>
+            </header>
+            <section class="shop-grid" id="shop-grid" aria-label="Shop items">
+            </section>
+        </main>
+    <!----------------------- FOOTER --------------------->
+      <footer>
+        <div class="footer_text">
+          <div class="footer_links">
+            <a href="about_us_and_news.html">About us</a>
+            <a href="contact_us.html">Contact Us</a>
+            <a href="community.html">Community</a>
+          </div>
 
-                <div class="text">
-                    <span class="name">coding lab</span>
-                    <span class="profession">web developer</span>
-                </div>
-            </div>
-
-            <button
-                class="close-btn"
-                id="close-btn"
-                aria-label="Close side menu"
-            >
-                &times;
-            </button>
-        </header>
-
-        <div class="menu-bar">
-            <div class="menu">
-
-                <ul class="menu-links">
-                     <a href="settings.html">
-                    <span class="text nav-text">Settings</span>
-                </a>
-            </li>
-
-            <li class="navmenu-links">
-                <a href="profile.html">
-                    <span class="text nav-text">Profile</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="friends.html">
-                    <span class="text nav-text">Friends</span>
-                </a>
-            </li>            
-            <li class="navmenu-links">
-                <a href="myshelf.html">
-                    <span class="text nav-text">My Collection</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="help.html">
-                    <span class="text nav-text">Help & Support</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="logout.html">
-                    <span class="text nav-text">Logout</span>
-                </a>
-            </li>
-                </ul>
-            </div>
+          <!----- Social Icons-->
+          <div class="footer_social">
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="Instagram" target="_blank">
+              <img src="../images/logos/instagram-logo.png" alt="Instagram">
+            </a>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="LinkedIn" target="_blank">
+              <img src="../images/logos/linkedin-logo.webp" alt="LinkedIn">
+            </a>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="X" target="_blank">
+              <img src="../images/logos/x-logo.png" alt="X">
+            </a>
+          </div>
         </div>
-    </aside>
-    <!-- SIDEBAR END -->
-  
+      </footer>
+    
+    <script src="../js/items.js"></script>
+    <script src="../js/coins.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/shop.js"></script>
 
 </body>
 </html>

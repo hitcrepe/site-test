@@ -1,118 +1,204 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/main.css"/>
-    <title>Document</title>
-</head>
-<body>
-    <!-- TOP NAVBAR (HTML) -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/help.css" />
+    <title>Help | Displayd</title>
+  </head>
+  <body>
+
+    <!-- TOP NAVBAR (inside html/ so paths go up one level) -->
     <nav class="navbar">
+      <div class="logo">
+        <a href="../index.html" id="logo-link"><img src="../images/logos/noma.png" alt="logo-home" /></a>
+      </div>
 
-        <div class="logo">
-            <a href="../index.html">
-                <img src="../images/noma.png" alt="logo">
-            </a>
-        </div>
+      <ul class="nav-links">
+        <li><a href="new_shelf.html">My Shelf</a></li>
+        <li><a href="about_us_and_news.html">About us and News</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
 
-        <ul class="nav-links">
-            <li><a href="./myshelf.html">Myshelf</a></li>
-            <li><a href="./about_us_and_news.html">About us and News</a></li>
-            <li><a href="./community.html">Community</a></li>
-            <li><a href="./shop.html">Shop</a></li>
-        </ul>
+      <input class="search" type="search" placeholder="Search for anything" />
 
-        <input
-            class="search"
-            type="search"
-            placeholder="Search for anything"
-        >
-
-        <div class="btns">
-            <button class="btn">Login</button>
-            <button class="btn">Sign Up</button>
-
-            <button
-                class="profile"
-                id="profile-btn"
-                aria-label="Open side menu"
-                aria-expanded="false"
-            >
-                EB
-            </button>
-        </div>
+      <div class="btns">
+        <button class="btn">Login</button>
+        <button class="btn">Sign Up</button>
+        <button class="profile" id="profile-btn" aria-label="Open side menu" aria-expanded="false">
+          <img src="../images/logos/trex.jpg" alt="Profile">
+        </button>
+      </div>
     </nav>
 
-
-    <!-- SIDEBAR (HTML) (slides in from the right) -->
+    <!-- SIDEBAR (slides in from the right) -->
     <aside class="sidebar" id="sidebar">
-        <header>
-            <div class="image-text">
-
-                <span class="image">
-                    <img
-                        class="water"
-                        src="../images/noma.png"
-                        alt="noma"
-                    >
-                </span>
-
-                <div class="text">
-                    <span class="name">coding lab</span>
-                    <span class="profession">web developer</span>
-                </div>
-            </div>
-
-            <button
-                class="close-btn"
-                id="close-btn"
-                aria-label="Close side menu"
-            >
-                &times;
-            </button>
-        </header>
-
-        <div class="menu-bar">
-            <div class="menu">
-
-                <ul class="menu-links">
-                     <a href="settings.html">
-                    <span class="text nav-text">Settings</span>
-                </a>
-            </li>
-
-            <li class="navmenu-links">
-                <a href="profile.html">
-                    <span class="text nav-text">Profile</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="friends.html">
-                    <span class="text nav-text">Friends</span>
-                </a>
-            </li>            
-            <li class="navmenu-links">
-                <a href="myshelf.html">
-                    <span class="text nav-text">My Collection</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="help.html">
-                    <span class="text nav-text">Help & Support</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="logout.html">
-                    <span class="text nav-text">Logout</span>
-                </a>
-            </li>
-                </ul>
-            </div>
+      <header>
+        <div class="image-text">
+          <span class="image">
+            <img class="water" src="../images/logos/noma.png" alt="home-gnome">
+          </span>
+          <div class="text">
+            <span class="name">User101</span>
+            <span class="profession"></span>
+          </div>
         </div>
+        <button class="close-btn" id="close-btn" aria-label="Close side menu">&times;</button>
+      </header>
+
+      <div class="menu-bar">
+
+        <!-- NORMAL MENU -->
+        <div class="menu">
+          <ul class="menu-links">
+            <li class="navmenu-links">
+              <a href="settings.html"><span class="text nav-text">Settings</span></a>
+            </li>
+            <li class="navmenu-links">
+              <a href="friends.html" id="friends-link"><span class="text nav-text">Friends</span></a>
+            </li>
+            <li class="navmenu-links">
+              <a href="collection.html"><span class="text nav-text">My Collection</span></a>
+            </li>
+            <li class="navmenu-links">
+              <a href="help.html"><span class="text nav-text">Help &amp; Support</span></a>
+            </li>
+            <li class="navmenu-links">
+              <a href="logout.html"><span class="text nav-text">Logout</span></a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- FRIENDS LIST (hidden until Friends is clicked) -->
+        <div class="friends-panel">
+          <button class="friends-back" id="friends-back">&larr; Back</button>
+
+          <h4 class="friends-title">Online Friends <span id="online-count"></span></h4>
+          <ul class="friends-list" id="friends-online"></ul>
+
+          <h4 class="friends-title">Offline <span id="offline-count"></span></h4>
+          <ul class="friends-list" id="friends-offline"></ul>
+        </div>
+
+      </div>
     </aside>
-    <!-- SIDEBAR END -->
+
+    <main class="content">
+      <section class="panel help">
+
+        <div class="help-top">
+          <div class="help-title">
+            <h1>
+              Help
+              <svg class="help-icon" viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="20" cy="20" r="17"/>
+                <path d="M14.5 15.5c0-3.2 2.4-5 5.5-5s5.5 1.8 5.5 4.8c0 4.2-5.5 4.2-5.5 8.2" stroke-linecap="round"/>
+                <circle cx="20" cy="29.5" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+            </h1>
+          </div>
+
+          <div class="help-search">
+            <input id="help-search" type="search" placeholder="Search" aria-label="Search help questions">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <circle cx="10" cy="10" r="6"/>
+              <path d="M15 15l6 6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+    
+        <section class="faq">
+          <h2>Frequently Asked Questions</h2>
+
+          <ul class="faq-list" id="faq-list">
+            <li>
+              <details>
+                <summary>How do I add item’s to my shelf?</summary>
+                <p>Go to My Shelf and click any slot on the shelf. Pick an item from your inventory and it will be placed in that slot. Click the item again to move it or take it off.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>How do I get new items for my shelf?</summary>
+                <p>Spend your coins in the Shop. You can earn more coins by clicking the gnomes that run across the screen. Rare gnomes give extra coins. We add new items regularly, so check the News page to see what is new.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>Why can’t I see my inventory?</summary>
+                <p>Make sure you are logged in, then refresh the page. Items you buy in the Shop show up in your inventory right away. If it is still empty, contact us from the Contact Us section on the About Us &amp; News page.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>How do I share my shelf?</summary>
+                <p>Your main shelf is shown to other users in the Community tab. You can also add friends from the Friends menu in your profile sidebar so they can find your shelf.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>How do I change my shelf?</summary>
+                <p>You can have more than one shelf. Pick any of them as your main shelf from My Shelf. The others are stored in your profile under “Saved Shelves”.</p>
+              </details>
+            </li>
+          </ul>
+
+          <p class="faq-empty" id="faq-empty" hidden>No questions match your search. Try different words, or contact us from the About Us &amp; News page.</p>
+        </section>
+
+      </section>
+
+      <footer>
+        <div class="footer_text">
+          <div class="footer_links">
+            <a href="about_us_and_news.html">About us</a>
+            <a href="about_us_and_news.html#contact">Contact Us</a>
+            <a href="community.html">Community</a>
+          </div>
+
+          <div class="footer_social">
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="Instagram" target="_blank">
+              <img src="../images/logos/instagram-logo.png" alt="Instagram">
+            </a>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="LinkedIn" target="_blank">
+              <img src="../images/logos/linkedin-logo.webp" alt="LinkedIn">
+            </a>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="X" target="_blank">
+              <img src="../images/logos/x-logo.png" alt="X">
+            </a>
+          </div>
+        </div>
+      </footer>
+    </main>
 
     <script src="../js/main.js"></script>
-</body>
+    <script src="../js/coins.js"></script>
+    <script src="../js/gnome.js"></script>
+    <script>
+      (function () {
+        var box = document.getElementById("help-search");
+        var items = document.querySelectorAll("#faq-list > li");
+        var empty = document.getElementById("faq-empty");
+
+        box.addEventListener("input", function () {
+          var term = box.value.trim().toLowerCase();
+          var shown = 0;
+
+          items.forEach(function (li) {
+            var match = li.textContent.toLowerCase().includes(term);
+            li.hidden = !match;
+            if (match) shown++;
+          });
+
+          empty.hidden = shown !== 0;
+        });
+      })();
+    </script>
+  </body>
 </html>

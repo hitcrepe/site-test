@@ -1,117 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/main.css"/>
-    <title>About us & News</title>
-</head>
-<body>
-    <!-- TOP NAVBAR (HTML) -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/about.css" />
+    <title>About Us &amp; News | Displayd</title>
+  </head>
+  <body>
+
+
     <nav class="navbar">
+      <div class="logo">
+        <a href="../index.html" id="logo-link"><img src="../images/logos/noma.png" alt="logo-home" /></a>
+      </div>
 
-        <div class="logo">
-            <a href="../index.html">
-                <img src="../images/noma.png" alt="logo">
-            </a>
-        </div>
+      <ul class="nav-links">
+        <li><a href="new_shelf.html">My Shelf</a></li>
+        <li><a href="about_us_and_news.html">About us and News</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
 
-        <ul class="nav-links">
-            <li><a href="./myshelf.html">Myshelf</a></li>
-            <li><a href="./about_us_and_news.html">About us and News</a></li>
-            <li><a href="./community.html">Community</a></li>
-            <li><a href="./shop.html">Shop</a></li>
-        </ul>
+      <input class="search" type="search" placeholder="Search for anything" />
 
-        <input
-            class="search"
-            type="search"
-            placeholder="Search for anything"
-        >
-        <div class="btns">
-            <button class="btn">Login</button>
-            <button class="btn">Sign Up</button>
-
-            <button
-                class="profile"
-                id="profile-btn"
-                aria-label="Open side menu"
-                aria-expanded="false"
-            >
-                EB
-            </button>
-        </div>
+      <div class="btns">
+        <button class="btn">Login</button>
+        <button class="btn">Sign Up</button>
+        <button class="profile" id="profile-btn" aria-label="Open side menu" aria-expanded="false">
+          <img src="../images/logos/trex.jpg" alt="Profile">
+        </button>
+      </div>
     </nav>
 
-
-    <!-- SIDEBAR (HTML) (slides in from the right) -->
     <aside class="sidebar" id="sidebar">
-        <header>
-            <div class="image-text">
-
-                <span class="image">
-                    <img
-                        class="water"
-                        src="../images/noma.png"
-                        alt="noma"
-                    >
-                </span>
-
-                <div class="text">
-                    <span class="name">coding lab</span>
-                    <span class="profession">web developer</span>
-                </div>
-            </div>
-
-            <button
-                class="close-btn"
-                id="close-btn"
-                aria-label="Close side menu"
-            >
-                &times;
-            </button>
-        </header>
-
-        <div class="menu-bar">
-            <div class="menu">
-
-                <ul class="menu-links">
-                     <a href="settings.html">
-                    <span class="text nav-text">Settings</span>
-                </a>
-            </li>
-
-            <li class="navmenu-links">
-                <a href="profile.html">
-                    <span class="text nav-text">Profile</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="friends.html">
-                    <span class="text nav-text">Friends</span>
-                </a>
-            </li>            
-            <li class="navmenu-links">
-                <a href="myshelf.html">
-                    <span class="text nav-text">My Collection</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="help.html">
-                    <span class="text nav-text">Help & Support</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="logout.html">
-                    <span class="text nav-text">Logout</span>
-                </a>
-            </li>
-                </ul>
-            </div>
+      <header>
+        <div class="image-text">
+          <span class="image">
+            <img class="water" src="../images/logos/noma.png" alt="home-gnome">
+          </span>
+          <div class="text">
+            <span class="name">User101</span>
+            <span class="profession"></span>
+          </div>
         </div>
-    </aside>
-    <!-- SIDEBAR END -->
+        <button class="close-btn" id="close-btn" aria-label="Close side menu">&times;</button>
+      </header>
 
- <script src="../js/main.js"></script>
-</body>
+      <div class="menu-bar">
+
+        <div class="menu">
+          <ul class="menu-links">
+            <li class="navmenu-links">
+              <a href="settings.html"><span class="text nav-text">Settings</span></a>
+            </li>
+            <li class="navmenu-links">
+              <a href="friends.html" id="friends-link"><span class="text nav-text">Friends</span></a>
+            </li>
+            <li class="navmenu-links">
+              <a href="collection.html"><span class="text nav-text">My Collection</span></a>
+            </li>
+            <li class="navmenu-links">
+              <a href="help.html"><span class="text nav-text">Help &amp; Support</span></a>
+            </li>
+            <li class="navmenu-links">
+              <a href="logout.html"><span class="text nav-text">Logout</span></a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="friends-panel">
+          <button class="friends-back" id="friends-back">&larr; Back</button>
+
+          <h4 class="friends-title">Online Friends <span id="online-count"></span></h4>
+          <ul class="friends-list" id="friends-online"></ul>
+
+          <h4 class="friends-title">Offline <span id="offline-count"></span></h4>
+          <ul class="friends-list" id="friends-offline"></ul>
+        </div>
+
+      </div>
+    </aside>
+
+
+    <main class="content">
+      <section class="panel about">
+
+        <h1>About Us &amp; News</h1>
+
+        <!-- WHO ARE WE -->
+        <section class="who">
+          <h2>Who Are We?</h2>
+          <p>Here at Team Displayd, we are a passionate group of programmers and designers alike, all dedicated to the idea that physical media should never be forgotten, even as we continue to embrace the transition to a digital world</p>
+          <p>This very idea is what led to the creation of the service you are using right now. Displayd brings together physical media collectors from all over the world and offers them a space to share their interests with each other.</p>
+        </section>
+
+        <!-- LATEST NEWS -->
+        <section class="news">
+          <h2>Latest News:</h2>
+
+          <article class="news-item">
+            <time datetime="2026-11-10">Nov. 10, 2026</time>
+            <p>We have added the ability to create and customize more than one shelf at a time. Users can select any one of their shelves to have as their “main shelf”. Other shelves will be stored in a separate area of the user’s profile, under the category of “Saved Shelves”.</p>
+          </article>
+
+          <article class="news-item">
+            <time datetime="2026-10-17">Oct. 17, 2026</time>
+            <p>The Displayd shop is now open! Users now have the ability to spend their coins for several kinds of shelf decorations. All users will be given 100 coins to start, but more can be obtained regularly through successful gnome captures. The shop will be updated with new items, so make sure to keep checking back in to see what we release!</p>
+          </article>
+
+          <article class="news-item">
+            <time datetime="2026-09-25">Sep. 25, 2026</time>
+            <p>Displayd has officially launched! We look forward to seeing the amazing collections our users create as well as assessing their feedback in the days to come!</p>
+          </article>
+
+          <a class="news-history" href="news_history.html">News History...</a>
+        </section>
+
+        <section class="contact" id="contact">
+          <h2>Contact Us</h2>
+          <p class="contact-intro">Questions, feedback or ideas for new shop items? Send us a message and the Displayd team will get back to you.</p>
+
+          <form class="contact-form" id="contact-form">
+            <label for="c-name">Name</label>
+            <input id="c-name" name="name" type="text" required>
+
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" required>
+
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" rows="6" required></textarea>
+
+            <button type="submit" class="btn">Send message</button>
+            <p class="contact-status" id="contact-status" role="status"></p>
+          </form>
+        </section>
+
+      </section>
+      <footer>
+        <div class="footer_text">
+          <div class="footer_links">
+            <a href="about_us_and_news.html">About us</a>
+            <a href="about_us_and_news.html#contact">Contact Us</a>
+            <a href="community.html">Community</a>
+          </div>
+
+          <div class="footer_social">
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="Instagram" target="_blank">
+              <img src="../images/logos/instagram-logo.png" alt="Instagram">
+            </a>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="LinkedIn" target="_blank">
+              <img src="../images/logos/linkedin-logo.webp" alt="LinkedIn">
+            </a>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="X" target="_blank">
+              <img src="../images/logos/x-logo.png" alt="X">
+            </a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/coins.js"></script>
+    <script src="../js/gnome.js"></script>
+    <script>
+      document.getElementById("contact-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("contact-status").textContent = "Thanks! Your message was sent.";
+        this.reset();
+      });
+    </script>
+  </body>
 </html>

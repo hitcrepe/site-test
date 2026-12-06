@@ -5,7 +5,9 @@
   const root = inHtmlFolder ? "../" : "";      // path back to the site root
   const pages = inHtmlFolder ? "" : "html/";   // path to the pages folder
 
-  const USER_NAME = "User101";
+  // the name comes from Settings (saved by settings.js); escaped because it goes into innerHTML
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const USER_NAME = esc((window.Store && Store.get("profile").displayName) || "User101");
   const USER_ROLE = "";
 
   // ---------- SIDEBAR MARKUP (edit here, shows on every page) ----------
@@ -32,9 +34,6 @@
             <ul class="menu-links">
                 <li class="navmenu-links">
                     <a href="${pages}settings.html"><span class="text nav-text">Settings</span></a>
-                </li>
-                <li class="navmenu-links">
-                    <a href="${pages}profile.html"><span class="text nav-text">Profile</span></a>
                 </li>
                 <li class="navmenu-links">
                     <a href="${pages}friends.html" id="friends-link"><span class="text nav-text">Friends</span></a>

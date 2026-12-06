@@ -1,0 +1,151 @@
+.shop-page {
+  max-width: 1200px;
+  min-height: calc(100vh - var(--nav-height, 100px));
+  margin: 0 auto;
+  padding: 1rem 5% 4rem;
+}
+
+/* Header row: leaves space on the right for the fixed coin counter */
+.shop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-right: 160px; /* prevents overlap with .coin-counter on narrower screens */
+}
+
+.shop-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: aliceblue;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- 5-COLUMN PRODUCT GRID ---------- */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .shop-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .shop-header {
+    padding-right: 0;
+    margin-top: 2.5rem; /* sits cleanly below the fixed coin pill on mobile */
+  }
+}
+
+/* ---------- ITEM CARD ---------- */
+.shop-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f4f6f9;
+  color: #1e202c;
+  border-radius: 14px;
+  padding: 0.85rem 0.75rem 1rem;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  user-select: none;
+}
+
+.shop-card:hover:not(.is-owned):not(.is-expensive) {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(92, 138, 190, 0.35);
+}
+
+/* Top-right price tag */
+.card-price {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1e202c;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-price img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* Center item image */
+.card-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.4rem 0;
+}
+
+.card-thumb img {
+  max-width: 78%;
+  max-height: 78%;
+  object-fit: contain;
+}
+
+/* Bottom item title & category */
+.card-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  color: #1e202c;
+  line-height: 1.25;
+}
+
+/* ---------- CARD STATES ---------- */
+
+/* 1. Too expensive: red price text, non-purchasable cursor */
+.shop-card.is-expensive {
+  cursor: not-allowed;
+}
+
+.shop-card.is-expensive .card-price {
+  color: #d92d20;
+}
+
+/* 2. Owned: dimmed card + "OWNED!" stamp badge */
+.shop-card.is-owned {
+  background-color: #c5c9d1;
+  cursor: default;
+}
+
+.shop-card.is-owned .card-thumb img {
+  opacity: 0.45;
+  filter: grayscale(0.4);
+}
+
+.owned-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #e4e7ec;
+  color: #1e202c;
+  border: 2px solid #1e202c;
+  border-radius: 8px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  pointer-events: none;
+}

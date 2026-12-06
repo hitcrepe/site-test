@@ -1,0 +1,117 @@
+
+.help {
+  font-family: "Lexend", system-ui, sans-serif;
+  color: inherit;
+  text-align: left;
+}
+
+.help h1,
+.help h2,
+.help p,
+.help summary {
+  color: inherit;
+  text-align: left;         
+}
+
+.help .help-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.help .help-title {
+  flex: 0 1 560px;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 0.4rem;
+}
+.help h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 2.3rem;
+  font-weight: 700;
+}
+.help .help-icon { flex-shrink: 0; }
+
+.help .help-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 220px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.25);
+}
+.help .help-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.8rem;
+  color: inherit;
+}
+.help .help-search input::placeholder { color: inherit; opacity: 0.7; }
+.help .help-search:focus-within { outline: 2px solid currentColor; }
+
+
+.help .faq h2 {
+  margin: 0 0 1rem;
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+
+.help .faq-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 640px;
+}
+.help .faq-list li { margin-bottom: 1.1rem; }
+.help .faq-list li[hidden] { display: none; }
+
+.help .faq-list summary {
+  display: block;
+  list-style: none;         
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 300;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.help .faq-list summary::-webkit-details-marker { display: none; }
+.help .faq-list summary::before {
+  content: "-";
+  text-decoration: none;
+  display: inline-block;
+  margin-right: 0.2rem;
+}
+.help .faq-list summary:hover { opacity: 0.75; }
+.help .faq-list summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.help .faq-list details p {
+  margin: 0.6rem 0 0 0.9rem;
+  padding: 0.6rem 0.95rem;
+  background: rgba(128, 128, 128, 0.18);
+  border: 2px solid currentColor;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+.help .faq-empty {
+  max-width: 640px;
+  font-size: 0.9rem;
+  font-style: italic;
+  font-weight: 300;
+}
+
+@media (max-width: 700px) {
+  .help .help-top { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .help .help-title { flex-basis: auto; }
+  .help .help-search { width: 100%; }
+}

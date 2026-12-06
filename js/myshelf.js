@@ -1,58 +1,50 @@
 (function () {
-  // every image the user can pick from
-   const items = [
-     "../images/angel.png",
-    "../images/book_1.jpg",
-    "../images/fig-top-kv.png",
-    "../images/fih.png",
-    "../images/game_1.png",
-    "../images/game_2.png",
-    "../images/kiss.png",
-    "../images/pinky.png",
-    "../images/trex_toy.png",
-
-    // items folder
-    "../images/items/candle_1.png",
-    "../images/items/candle_2.png",
-    "../images/items/candle_nofire_1.png",
-    "../images/items/candle_nofire_2.png",
-    "../images/items/earth.png",
-    "../images/items/plant.png",
-    "../images/items/red%20potion.png"
-  ];
-
   const slots = document.querySelectorAll(".slot");
   const picker = document.getElementById("picker");
   const pickerItems = document.getElementById("picker-items");
 
   if (!picker || !pickerItems) return;
 
-  let activeSlot = null; // the slot that was clicked
+  // needs js/storage.js and js/items.js loaded first
+  const catalog = window.ITEMS || [];
+  const byId = {};
+  catalog.forEach(function (item) { byId[item.id] = item; });
 
-  // build one button per image inside the popup
-  items.forEach(function (src) {
-    const btn = document.createElement("button");
+  const ROOT = "../";            // this page lives in html/
+  let activeSlot = null;         // the slot that was clicked
+
+  function makeImg(item) {
     const img = document.createElement("img");
-    img.src = src;
-    img.alt = "item";
-    btn.appendChild(img);
+    img.src = ITEM_SRC(item, ROOT);
+    img.alt = item.name;
+    return img;
+  }
+
+  // build one button per item inside the popup
+  catalog.forEach(function (item) {
+    const btn = document.createElement("button");
+    btn.title = item.name;
+    btn.appendChild(makeImg(item));
 
     btn.addEventListener("click", function () {
       if (!activeSlot) return;
-      placeItem(activeSlot, src);
+      placeItem(activeSlot, item);
       closePicker();
     });
 
     pickerItems.appendChild(btn);
   });
 
-  function placeItem(slot, src) {
+  function placeItem(slot, item) {
     slot.innerHTML = "";
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = "item";
-    slot.appendChild(img);
+    slot.dataset.item = item.id;
+    slot.appendChild(makeImg(item));
     saveShelf();
+  }
+
+  function clearSlot(slot) {
+    slot.innerHTML = "";
+    delete slot.dataset.item;
   }
 
   slots.forEach(function (slot) {
@@ -66,9 +58,7 @@
     picker.classList.remove("open");
   }
 
-  document
-    .getElementById("picker-close")
-    .addEventListener("click", closePicker);
+  document.getElementById("picker-close").addEventListener("click", closePicker);
 
   picker.addEventListener("click", function (e) {
     if (e.target === picker) closePicker();
@@ -78,38 +68,51 @@
     if (e.key === "Escape") closePicker();
   });
 
-  document
-    .getElementById("picker-remove")
-    .addEventListener("click", function () {
-      if (!activeSlot) return;
-      activeSlot.innerHTML = "";
-      saveShelf();
-      closePicker();
-    });
+  document.getElementById("picker-remove").addEventListener("click", function () {
+    if (!activeSlot) return;
+    clearSlot(activeSlot);
+    saveShelf();
+    closePicker();
+  });
 
   // ---------- save and load so items stay after refresh ----------
+  // saved as a list of item ids, one per slot:  ["plant", null, "candle_1", ...]
   function saveShelf() {
     const data = Array.from(slots).map(function (slot) {
-      const img = slot.querySelector("img");
-      return img ? img.getAttribute("src") : null;
+      return slot.dataset.item || null;
     });
-    localStorage.setItem("myshelf", JSON.stringify(data));
+    Store.set("shelf", data);
+  }
+
+  // The old version saved image paths under the key "myshelf".
+  // Convert them to ids once, then delete the old key.
+  function migrateOldShelf() {
+    let old = null;
+    try { old = JSON.parse(localStorage.getItem("myshelf") || "null"); } catch (err) { return; }
+    if (!Array.isArray(old)) return;
+
+    if (!Store.get("shelf").some(Boolean)) {
+      const converted = old.map(function (src) {
+        if (!src) return null;
+        const file = decodeURIComponent(src.split("/").pop());
+        const match = catalog.find(function (item) {
+          return item.file.split("/").pop() === file;
+        });
+        return match ? match.id : null;       // unknown images are dropped
+      });
+      Store.set("shelf", converted);
+    }
+    try { localStorage.removeItem("myshelf"); } catch (err) { /* ignore */ }
   }
 
   function loadShelf() {
-    let saved = [];
-    try {
-      saved = JSON.parse(localStorage.getItem("myshelf") || "[]");
-    } catch (err) {
-      saved = [];
-    }
-
-    saved.forEach(function (src, i) {
-      if (src && slots[i]) {
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = "item";
-        slots[i].appendChild(img);
+    migrateOldShelf();
+    const saved = Store.get("shelf");
+    saved.forEach(function (id, i) {
+      const item = byId[id];                  // unknown or removed ids are skipped
+      if (item && slots[i]) {
+        slots[i].dataset.item = item.id;
+        slots[i].appendChild(makeImg(item));
       }
     });
   }
