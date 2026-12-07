@@ -4,106 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/main.css">
-    <title>My Shelf</title>
+    <title>Logging out</title>
+    <style>
+        .logout-box { margin-top: 30vh; text-align: center; font-size: 1.6rem; }
+        .logout-box a { display: inline-block; margin-top: 1rem; font-size: 1.1rem; text-decoration: underline; }
+    </style>
 </head>
 <body>
 
-    <!-- TOP NAVBAR (HTML) -->
-    <nav class="navbar">
-      <div class="logo">
-        <a href="../index.html">
-          <img src="../images/logos/noma.png" alt="logo" />
-        </a>
-      </div>
+    <div class="logout-box">
+        <p>You&rsquo;ve been logged out. Taking you home&hellip;</p>
+        <a href="../index.html">Go now</a>
+    </div>
 
-      <ul class="nav-links">
-        <li><a href="myshelf.html">My Shelf</a></li>
-        <li><a href="about_us_and_news.html">About us and News</a></li>
-        <li><a href="community.html">Community</a></li>
-        <li><a href="shop.html">Shop</a></li>
-      </ul>
+    <script>
+        // 1. erase everything the site saved in this browser
+        try {
+            localStorage.clear();
+            sessionStorage.clear();
+        } catch (err) { /* storage is blocked, so there is nothing to erase */ }
 
-      <input class="search" type="search" placeholder="Search for anything" />
-
-      <div class="btns">
-        <button class="btn">Login</button>
-        <button class="btn">Sign Up</button>
-        <button class="profile" id="profile-btn" aria-label="Open side menu" aria-expanded="false">
-          <img src="../images/logos/trex.jpg" alt="Profile" />
-        </button>
-      </div>
-    </nav>
-
-
-    <!-- SIDEBAR (HTML) (slides in from the right) -->
-    <aside class="sidebar" id="sidebar">
-        <header>
-            <div class="image-text">
-
-                <span class="image">
-                    <img
-                        class="water"
-                        src="../images/noma.png"
-                        alt="noma"
-                    >
-                </span>
-
-                <div class="text">
-                    <span class="name">coding lab</span>
-                    <span class="profession">web developer</span>
-                </div>
-            </div>
-
-            <button
-                class="close-btn"
-                id="close-btn"
-                aria-label="Close side menu"
-            >
-                &times;
-            </button>
-        </header>
-
-        <div class="menu-bar">
-            <div class="menu">
-
-                <ul class="menu-links">
-                     <a href="settings.html">
-                    <span class="text nav-text">Settings</span>
-                </a>
-            </li>
-
-            <li class="navmenu-links">
-                <a href="profile.html">
-                    <span class="text nav-text">Profile</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="friends.html">
-                    <span class="text nav-text">Friends</span>
-                </a>
-            </li>            
-            <li class="navmenu-links">
-                <a href="myshelf.html">
-                    <span class="text nav-text">My Collection</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="help.html">
-                    <span class="text nav-text">Help & Support</span>
-                </a>
-            </li>
-            <li class="navmenu-links">
-                <a href="logout.html">
-                    <span class="text nav-text">Logout</span>
-                </a>
-            </li>
-                </ul>
-            </div>
-        </div>
-    </aside>
-    <!-- SIDEBAR END -->
-
-    <script src="../js/main.js"></script>
+        // 2. back to the homepage after 1.5 seconds.
+        //    "replace" means the Back button won't bring the user back to this page.
+        setTimeout(function () {
+            window.location.replace("../index.html");
+        }, 1500);
+    </script>
 
 </body>
 </html>
