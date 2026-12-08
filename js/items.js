@@ -28,6 +28,7 @@ window.ITEMS = [
   { id: 'earth',           name: 'Earth',            file: 'items/earth.png',           price: 400 },
   { id: 'plant',           name: 'Plant',            file: 'items/plant.png',           price: 300 },
   { id: 'red_potion',      name: 'Red potion',       file: 'items/red potion.png',      price: 250 },
+  { id: 'dino',            name: 'Dinosaur',         file: 'items/trex_toy.png',        price: 300}
 ];
 
 /** Turn an item into an image path. From html/ pages call ITEM_SRC(item, '../'). */
