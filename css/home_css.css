@@ -97,11 +97,13 @@ h2 {
     line-height: 1.5;
 }
 
-.placeholder-img {
+.index-imgs {
     padding-top: 5rem;
     flex: 1;
     max-width: 500px;
     aspect-ratio: 511 / 476;
+    filter: drop-shadow(4px 4px 5px rgb(31, 31, 31)) drop-shadow(-4px -4px 5px rgb(31, 31, 31));
+
 }
 
 /* 3. feature cards */
@@ -132,7 +134,12 @@ h2 {
     font-size: 3rem;
     border: 3px solid var(--c);
     background: rgba(255, 255, 255, 0.08);
-    margin-bottom: 1rem;
+    margin: 1rem;
+}
+.feature-box img {
+    height: 100px;
+    width: auto;
+    filter: drop-shadow(4px 4px 5px rgb(31, 31, 31));
 }
 
 .feature p { font-size: 1.1rem; }
