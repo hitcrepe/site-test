@@ -1,8 +1,5 @@
 /* =====================================================================
    Item catalog  (js/items.js)
-   Every item a user can put on a shelf. The shelf stores the item's id
-   (never its file path), so you can rename or move image files later
-   without breaking anyone's saved shelf.
    file  = path inside the images/ folder
    price = shop price in coins (0 = free for everyone)
    ===================================================================== */
@@ -20,7 +17,7 @@ window.ITEMS = [
   { id: 'spider', name: 'Spider', file: 'items/spider.png', price: 150 },
   { id: 'movie_1', name: 'Movie', file: 'movie1.png', price: 150 },
 
-  // shop items (prices are placeholders: change them freely)
+  // shop items (You can add or take out as many as you want!)
   { id: 'candle_1',        name: 'Candle (lit)',     file: 'items/candle_1.png',        price: 200 },
   { id: 'candle_2',        name: 'Candle 2 (lit)',   file: 'items/candle_2.png',        price: 200 },
   { id: 'candle_nofire_1', name: 'Candle (unlit)',   file: 'items/candle_nofire_1.png', price: 100 },
@@ -31,7 +28,6 @@ window.ITEMS = [
   { id: 'dino',            name: 'Dinosaur',         file: 'items/trex_toy.png',        price: 300}
 ];
 
-/** Turn an item into an image path. From html/ pages call ITEM_SRC(item, '../'). */
 window.ITEM_SRC = function (item, root) {
   return root + 'images/' + item.file.split('/').map(encodeURIComponent).join('/');
 };
